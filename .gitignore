@@ -1,0 +1,33 @@
+# 敏感配置：含 API Key，严禁提交
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 前端依赖与构建产物
+node_modules/
+frontend/dist/
+*.local
+
+# 运行时生成的数据
+backend/data/vectordb/
+backend/data/history/
+*.log
+
+# 工具缓存
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

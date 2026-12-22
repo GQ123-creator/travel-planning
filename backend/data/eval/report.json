@@ -1,0 +1,130 @@
+{
+  "id": "c22c14371c",
+  "created_at": "2026-12-21T23:35:44",
+  "mode": "rule",
+  "requested_mode": "rule",
+  "model": "内置规则引擎",
+  "case_count": 1,
+  "success_count": 1,
+  "failure_count": 0,
+  "total_duration_ms": 2682.8,
+  "avg_latency_ms": 2682.2,
+  "overall_score": 97.0,
+  "dimensions": {
+    "结果质量": 98.3,
+    "偏好契合": 86.7,
+    "Agent过程": 100.0,
+    "RAG与工具": 100.0,
+    "性能": 100.0
+  },
+  "results": [
+    {
+      "case_id": "c01",
+      "name": "成都美食人文3日",
+      "category": "常规",
+      "expectation": "美食人文类活动为主",
+      "latency_ms": 2682.2,
+      "destination": "成都",
+      "error": "",
+      "metrics": [
+        {
+          "key": "completeness",
+          "name": "行程完整性",
+          "score": 95.0,
+          "detail": "生成 3/3 天，槽位 8/9 填充，餐饮住宿覆盖 100%",
+          "passed": true
+        },
+        {
+          "key": "budget",
+          "name": "预算合规",
+          "score": 100.0,
+          "detail": "明细合计 1983 / 总额 1983（一致），预算内，人均日均 661 元",
+          "passed": true
+        },
+        {
+          "key": "pace",
+          "name": "节奏匹配",
+          "score": 100.0,
+          "detail": "请求节奏「适中」(目标 30%~70%)，实际平均负荷 68%",
+          "passed": true
+        },
+        {
+          "key": "preference",
+          "name": "偏好契合",
+          "score": 60.0,
+          "detail": "4/8 个活动类别命中偏好 ['人文', '美食']（50%）",
+          "passed": true
+        },
+        {
+          "key": "avoid",
+          "name": "避坑遵守",
+          "score": 100.0,
+          "detail": "用户未指定避开项，不适用",
+          "passed": true
+        },
+        {
+          "key": "diversity",
+          "name": "多样与去重",
+          "score": 100.0,
+          "detail": "8/8 个不重复活动，涉及 6 类：['亲子', '人文', '徒步', '网红', '美食', '自然']",
+          "passed": true
+        },
+        {
+          "key": "convergence",
+          "name": "迭代收敛",
+          "score": 100.0,
+          "detail": "观察迭代 1 轮（上限 6），已收敛",
+          "passed": true
+        },
+        {
+          "key": "repair",
+          "name": "修正有效性",
+          "score": 100.0,
+          "detail": "仅 1 轮观察，问题数 0，无需修正",
+          "passed": true
+        },
+        {
+          "key": "stages",
+          "name": "阶段完整",
+          "score": 100.0,
+          "detail": "阶段覆盖 ['完成', '思考', '行动', '观察']，缺失 无",
+          "passed": true
+        },
+        {
+          "key": "rag",
+          "name": "RAG 检索",
+          "score": 100.0,
+          "detail": "目标「成都」命中=是，来源 ['成都', '通用攻略']，片段 8",
+          "passed": true
+        },
+        {
+          "key": "tools",
+          "name": "工具调用",
+          "score": 100.0,
+          "detail": "RAG检索✓、天气✓、交通✓、预算✓、校验✓",
+          "passed": true
+        },
+        {
+          "key": "latency",
+          "name": "响应时延",
+          "score": 100.0,
+          "detail": "规划耗时 2682 ms（优秀≤3s / 良好≤8s / 及格≤15s）",
+          "passed": true
+        }
+      ],
+      "dimensions": {
+        "结果质量": 98.3,
+        "偏好契合": 86.7,
+        "Agent过程": 100.0,
+        "RAG与工具": 100.0,
+        "性能": 100.0
+      },
+      "total_score": 97.0,
+      "passed_count": 12,
+      "metric_count": 12,
+      "plan_id": "a5bcaf962552",
+      "actual_destination": "成都",
+      "status": "ok"
+    }
+  ]
+}

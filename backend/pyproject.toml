@@ -1,0 +1,28 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 160
+exclude = ["data", ".venv", "__pycache__"]
+
+[tool.ruff.lint]
+# 基础规则：pyflakes(F) + pycodestyle(E/W) + 现代语法升级(UP) + 导入排序(I) + bugbear(B)
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = [
+    # 项目设计为「外部依赖失败即降级」：网络/鉴权/模型调用异常一律宽捕获后走备用路径，
+    # 保证零 Key、断网、限流时仍能返回可执行方案。此处的宽捕获是刻意为之。
+    "BLE001",
+    # 同上：降级路径中吞掉异常即可，不逐条记录日志，避免污染正常运行日志。
+    "S110",
+    "S112",
+    # 中文项目：全角标点（，。：）是正常书写，不应视为“歧义 Unicode 字符”。
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# 评测/脚本类文件允许宽异常以隔离单条用例失败，不中断整批评测。
+"app/eval/*.py" = ["B"]
+# 评测数据集是纯数据字面量（长描述文本），不按代码行宽约束。
+"app/eval/datasets.py" = ["E501"]
+# FastAPI 的 File()/Depends() 在参数默认值中是官方推荐写法。
+"app/api/routes.py" = ["B008"]

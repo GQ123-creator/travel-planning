@@ -1,0 +1,173 @@
+/* ============================================================
+   随行 · 纸上行旅 设计系统
+   暖纸、墨色、朱砂印章；衬线标题 + 无衬线正文；无蓝紫渐变。
+   ============================================================ */
+
+:root {
+  /* 纸与墨 */
+  --paper: #f2ecdf;
+  --paper-2: #faf6ec;
+  --paper-3: #ebe3d2;
+  --ink: #20251f;
+  --ink-2: #3d453c;
+  --ink-3: #576055;
+  --muted: #8a8a78;
+  --line: #ddd3c0;
+  --line-strong: #c9bda6;
+
+  /* 点缀 */
+  --vermilion: #c94a2e;
+  --vermilion-deep: #a83a21;
+  --pine: #2c5c50;
+  --ochre: #c9963f;
+  --ochre-soft: #efdfbd;
+  --danger: #b13a20;
+  --success: #3f7355;
+
+  /* 字体 */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, serif;
+  --font-body: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-latin: Georgia, 'Times New Roman', serif;
+
+  /* 动效曲线 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* 印刷阴影 */
+  --shadow-sheet: 0 1px 0 rgba(32, 37, 31, 0.05), 0 18px 40px -28px rgba(32, 37, 31, 0.5);
+  --shadow-lift: 0 2px 0 rgba(32, 37, 31, 0.06), 0 22px 36px -24px rgba(32, 37, 31, 0.45);
+
+  /* Element Plus 主题映射 */
+  --el-color-primary: #c94a2e;
+  --el-color-primary-light-3: #da735a;
+  --el-color-primary-light-5: #e59c88;
+  --el-color-primary-light-7: #efc4b8;
+  --el-color-primary-light-8: #f4d6ce;
+  --el-color-primary-light-9: #faeae6;
+  --el-color-primary-dark-2: #a83a21;
+  --el-color-success: #3f7355;
+  --el-color-warning: #b8862f;
+  --el-color-danger: #b13a20;
+  --el-color-info: #6f776c;
+  --el-text-color-primary: #20251f;
+  --el-text-color-regular: #3d453c;
+  --el-text-color-secondary: #7a7f70;
+  --el-text-color-placeholder: #a7a493;
+  --el-border-color: #c9bda6;
+  --el-border-color-light: #ddd3c0;
+  --el-border-color-lighter: #e8e0cf;
+  --el-fill-color-blank: #fbf8f0;
+  --el-fill-color-light: #f3ecdd;
+  --el-fill-color: #efe7d7;
+  --el-bg-color: #fbf8f0;
+  --el-bg-color-overlay: #fbf8f0;
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+  --el-font-family: var(--font-body);
+  --el-font-size-base: 13px;
+  --el-box-shadow-light: 0 12px 32px -18px rgba(32, 37, 31, 0.45);
+  --el-mask-color: rgba(32, 37, 31, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 细颗粒纸纹：叠加在最上层，不阻挡交互 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+::selection {
+  background: var(--vermilion);
+  color: #fff8ee;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+}
+
+/* 预算圆环进度：让 stroke-dashoffset 可被过渡 */
+@property --ring-p {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+/* ---------- 通用动效 ---------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(-18deg) scale(1.5); }
+  60% { opacity: 1; transform: rotate(-8deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 115, 85, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(63, 115, 85, 0); }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -60; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
